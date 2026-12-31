@@ -1,2 +1,3 @@
 # Visitors in Canada who land on the home page go to the Canadian page.
-/    /ca/    302    Country=ca
+# The ! is needed because a home page file exists at /.
+/    /ca/    302!    Country=ca
