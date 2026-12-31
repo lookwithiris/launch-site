@@ -3,7 +3,7 @@ FORM = "https://docs.google.com/forms/d/e/1FAIpQLSeACgSATHsnA8ZoNEELl4CePs1iUnZ9
 
 def page(market):
     ca = market == "ca"
-    title = "WithIris: opening early 2027" + ("" if ca else " (US)")
+    title = "WithIris: opening early 2027"
     foot = "A Canadian company. Your clinic's original files are stored in Canada." if ca else "&copy; 2027 WithIris"
     help_word = "Help centre" if ca else "Help center"
     country = "Canada" if ca else "United States"
