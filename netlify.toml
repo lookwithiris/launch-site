@@ -1,0 +1,4 @@
+# Only the public folder is served.
+[build]
+  publish = "public"
+  command = ""
