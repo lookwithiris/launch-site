@@ -4,6 +4,7 @@ FORM = "https://docs.google.com/forms/d/e/1FAIpQLSeACgSATHsnA8ZoNEELl4CePs1iUnZ9
 def page(market):
     ca = market == "ca"
     title = "WithIris: opening early 2027"
+    url = "https://lookwithiris.com/ca/" if ca else "https://lookwithiris.com/"
     foot = "A Canadian company. Your clinic's original files are stored in Canada." if ca else "&copy; 2027 WithIris"
     help_word = "Help centre" if ca else "Help center"
     country = "Canada" if ca else "United States"
@@ -14,6 +15,20 @@ def page(market):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="WithIris reads what your clinic already produces, tells you what it's worth, and shows you what to do next. Opening early 2027.">
+<link rel="canonical" href="{url}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/touch.png">
+<meta name="theme-color" content="#F9F6F5">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WithIris">
+<meta property="og:url" content="{url}">
+<meta property="og:title" content="See how your clinic is really doing.">
+<meta property="og:description" content="WithIris reads what your clinic already produces, tells you what it's worth, and shows you what to do next. Opening early 2027.">
+<meta property="og:image" content="https://lookwithiris.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="WithIris: see how your clinic is really doing">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
