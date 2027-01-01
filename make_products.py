@@ -13,7 +13,7 @@ W = min(subs, key=lambda b: b[0]); top, base = W[2], W[3]
 f = TTFont(sys.argv[1]); gs = f.getGlyphSet(); cm = f.getBestCmap(); cap = f['OS/2'].sCapHeight
 k = (base - top) / cap
 print('W', W, 'cap', cap, 'scale', round(k, 4))
-ITEMS = [('Look', 'Dashboards and weekly list'), ('Books', 'Monthly bookkeeping'), ('Recover', 'Bringing patients back, coming soon'), ('Plan', 'Tax and owner planning, later in 2027')]
+ITEMS = [('Look', 'Dashboards and weekly list'), ('Books', 'Monthly bookkeeping'), ('Recover', 'Bringing patients back, coming soon'), ('Tax', 'Tax filings, with planning later in 2027')]
 L, T, R, H = 221, 690, 1378, 205
 out = ['<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wi" viewBox="%d %d %d %d" overflow="visible">%s</symbol></svg>' % (L, T, R-L, H, inner), '<ul class="family" aria-label="Products">']
 for word, what in ITEMS:
