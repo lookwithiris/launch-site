@@ -26,7 +26,7 @@
 <style>
 :root{--page:#F9F6F5;--ink:#2A1A2E;--soft:#5F5563;--line:#DDD5DF;--violet:#5B3FA6;--green:#1B5E41;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box}
-body{margin:0;overflow-x:clip;background:var(--page);color:var(--ink);font:400 16px/24px Poppins,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+body{margin:0;background:var(--page);color:var(--ink);font:400 16px/24px Poppins,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
 h1,h2,p{margin:0}
 a{color:inherit;text-underline-offset:4px}
 :focus-visible{outline:2px solid var(--violet);outline-offset:3px;border-radius:4px}
@@ -36,7 +36,7 @@ header .rule{height:1px;background:var(--ink);margin:0 auto;max-width:1224px;wid
 .logo{height:28px;width:auto;display:block}
 .signin{font-size:15px;font-weight:500;text-decoration:none;padding:8px 0}
 .signin:hover{text-decoration:underline}
-main{flex:1}
+main{flex:1;overflow-x:clip}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px;align-items:start;padding-top:48px;padding-bottom:64px}
 .title{padding-top:56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px;align-items:center}
 .dash{display:flex;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px;line-height:20px}
@@ -121,11 +121,10 @@ button:hover{background:#4A308D}
 .belt li{flex:none;white-space:nowrap;font-size:22px;line-height:30px;font-weight:500}
 .belt small{display:block;font-size:13px;line-height:18px;font-weight:400;color:var(--soft)}.belt .on small{color:#1B5E41}
 .run .hold{display:block}
-.run .belt{display:flex;overflow:hidden;width:100vw;margin-left:calc(50% - 50vw);-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
-.run .belt ul{flex:none;flex-wrap:nowrap;gap:0;animation:belt 48s linear infinite}.run .belt li{padding-right:64px}
-.run .belt:hover ul,.run.held .belt ul{animation-play-state:paused}
-@keyframes belt{to{transform:translateX(-100%)}}
-@media (max-width:520px){.belt li{font-size:19px;line-height:26px}.run .belt li{padding-right:44px}.run .belt ul{animation-duration:40s}}
+.run .belt{display:flex;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;width:100vw;margin-left:calc(50% - 50vw);-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.run .belt ul{flex:none;flex-wrap:nowrap;gap:0;will-change:transform}.run .belt li{padding-right:64px}
+.still .hold{display:none}
+@media (max-width:520px){.belt li{font-size:19px;line-height:26px}.run .belt li{padding-right:44px}}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-top:24px;padding-bottom:24px;font-size:14px;line-height:20px;color:var(--soft)}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 24px}
 @media (max-width:1100px){.split{gap:48px}.sheet{padding:24px 28px 20px}.fig{font-size:72px;line-height:72px}.claim{font-size:24px;line-height:32px}.marks u{width:5px}.marks span{gap:4px}}
@@ -212,9 +211,24 @@ button:active{transform:scale(.98)}
 <div class="top"><h2 id="tools">Reads the tools you already use</h2><button class="hold" type="button" aria-pressed="false" aria-label="Pause the moving list"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="pa" d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/><path class="pl" d="M4 2l10 6-10 6z"/></svg></button></div>
 <div class="belt"><ul><li class=on>Jane<small>Connected today</small></li><li class=on>QuickBooks Online<small>Connected today</small></li><li>Phorest<small>Coming soon</small></li><li>Zenoti<small>Coming soon</small></li><li>Aesthetic Record<small>Coming soon</small></li><li>PatientNow<small>Coming soon</small></li><li>Xero<small>Coming soon</small></li><li>Google Analytics<small>Coming soon</small></li><li>Stripe<small>Coming soon</small></li><li>Mailchimp<small>Coming soon</small></li></ul></div>
 <script>(function(){var t=document.getElementById('strip'),b=t.querySelector('.belt'),u=b.firstElementChild,h=t.querySelector('.hold');
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches,mouse=matchMedia('(hover: hover)').matches;
+if(still&&mouse)return;
 for(var i=0;i<3;i++){var c=u.cloneNode(true);c.setAttribute('aria-hidden','true');b.appendChild(c)}
-t.classList.add('run');h.onclick=function(){h.setAttribute('aria-pressed',t.classList.toggle('held'))}})()</script>
+t.classList.add('run');if(still)t.classList.add('still');
+var all=[].slice.call(b.children),x=0,speed=40,coast=0,over=false,drag=null,seen=true,last=0,w=0;
+function size(){w=u.getBoundingClientRect().width}size();addEventListener('resize',size);addEventListener('load',size);if(document.fonts)document.fonts.ready.then(size);
+function put(){if(w){x=x%w;if(x>0)x-=w}all.forEach(function(e){e.style.transform='translate3d('+x+'px,0,0)'})}
+function step(n){var d=Math.min(.05,(n-last)/1000||0);last=n;
+if(!drag){if(Math.abs(coast)>12){x+=coast*d;coast*=Math.pow(.04,d);put()}else if(!still&&!over&&seen&&!t.classList.contains('held')){x-=speed*d;put()}}
+requestAnimationFrame(step)}
+put();requestAnimationFrame(step);
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[0].isIntersecting}).observe(b);
+b.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')over=true});b.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')over=false});
+b.addEventListener('pointerdown',function(e){if(e.button)return;drag={id:e.pointerId,at:e.clientX,t:e.timeStamp};coast=0;try{b.setPointerCapture(e.pointerId)}catch(_){}});
+b.addEventListener('pointermove',function(e){if(!drag||e.pointerId!==drag.id)return;var m=e.clientX-drag.at,dt=Math.max(1,e.timeStamp-drag.t);x+=m;coast=Math.max(-1500,Math.min(1500,.6*(m/dt*1000)+.4*coast));drag.at=e.clientX;drag.t=e.timeStamp;put()});
+function up(e){if(!drag||e.pointerId!==drag.id)return;if(e.timeStamp-drag.t>90)coast=0;drag=null}b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);
+h.onclick=function(){h.setAttribute('aria-pressed',t.classList.toggle('held'))}})()</script>
 </section></div>
 </main>
 <footer>
