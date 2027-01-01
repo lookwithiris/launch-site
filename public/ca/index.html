@@ -38,8 +38,33 @@ header .rule{height:1px;background:var(--ink);margin:0 auto;max-width:1224px;wid
 .signin:hover{text-decoration:underline}
 main{flex:1}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px;align-items:start;padding-top:48px;padding-bottom:64px}
-.title{padding-top:64px}
-h1{font:300 clamp(40px,6.7vw,84px)/1.08 Montserrat,Poppins,sans-serif;letter-spacing:-.045em}
+.title{padding-top:56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px;align-items:center}
+.dash{display:flex;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px;line-height:20px}
+.dnav{flex:none;width:136px;background:var(--ink);color:#D9CEDD;padding:20px 12px;display:flex;flex-direction:column;gap:4px;font-size:13px}
+.dnav span{padding:6px 10px;border-radius:6px}
+.dnav .on{background:#4A3352;color:#fff;font-weight:500}
+.dbody{flex:1;min-width:0;padding:20px 24px 24px}
+.dtop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;color:var(--soft)}
+.dtop b{font-weight:600;font-size:18px;line-height:24px;color:var(--ink)}
+.chart{margin-top:16px}
+.ch{display:flex;justify-content:space-between;color:var(--soft)}
+.tg::before{content:"";display:inline-block;width:16px;border-top:2px dashed var(--ink);vertical-align:middle;margin-right:6px}
+.big{font-weight:600;font-size:30px;line-height:36px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.big em{font-style:normal;font-weight:500;font-size:14px;letter-spacing:0;color:var(--green);margin-left:6px}
+.bars{position:relative;height:112px;display:flex;align-items:flex-end;gap:5px;margin-top:12px}
+.bars i{flex:1;height:var(--h);background:#CFC2E6;border-radius:3px 3px 0 0;transform-origin:bottom}
+.bars .now{background:var(--violet)}
+.bars u{position:absolute;left:0;right:0;bottom:86%;border-top:2px dashed var(--ink);opacity:.55}
+.labs{display:flex;gap:5px;color:var(--soft);font-size:12px;line-height:16px;margin-top:4px;text-align:center}
+.labs span{flex:1}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tiles div{padding:12px 0 12px 14px;border-left:1px solid var(--line)}
+.tiles div:first-child{padding-left:0;border-left:0}
+.tiles span{display:block;color:var(--soft);font-size:13px;line-height:18px}
+.tiles b{font-weight:600;font-size:20px;line-height:28px}
+.sees{margin-top:16px;background:#EFEAF7;border-radius:8px;padding:12px 16px}
+.sees b{font-weight:600;color:var(--violet)}
+h1{font:300 clamp(40px,5.3vw,70px)/1.08 Montserrat,Poppins,sans-serif;letter-spacing:-.045em}
 .sub{font-size:clamp(22px,2.5vw,32px);line-height:1.3;font-weight:500;color:var(--violet);margin-top:16px}
 .lead{font-size:20px;line-height:31px;max-width:30em}
 .about{color:var(--soft);margin-top:16px;max-width:36em}
@@ -59,7 +84,7 @@ button:hover{background:#4A308D}
 #msg:empty{display:none}
 #msg.ok{color:var(--green);font-weight:500}
 #msg.bad{color:#8A2B2B}
-.sheet{background:#fff;border:1px solid var(--line);border-radius:4px;padding:32px 40px 24px}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:4px;padding:32px 40px 16px}
 .mast{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--ink)}
 .mast h2{font:500 24px/32px Lora,Georgia,serif}
 .mast p,.fine{font-size:14px;line-height:20px;color:var(--soft)}
@@ -76,21 +101,22 @@ button:hover{background:#4A308D}
 .also b{font-weight:500}
 .also .n{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
 .also .fine{grid-column:1/-1}
-.sheet > .fine{border-top:1px solid var(--line);padding-top:16px}
 /* Names stay in plain type until each company has approved use of its logo */
-.tools{border-top:1px solid var(--line);padding-top:32px;padding-bottom:40px;display:grid;grid-template-columns:auto 1fr 1fr;gap:24px 64px;align-items:start}
+.tools{border-top:1px solid var(--line);padding-top:32px;padding-bottom:40px;display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:24px 64px;align-items:start}
 .tools h2{font:500 24px/32px Lora,Georgia,serif}
 .tools h3{margin:0;font-size:14px;line-height:20px;font-weight:400;color:var(--soft)}
 .tools ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 32px;font-size:20px;line-height:28px;font-weight:500}
-.tools .fine{grid-column:1/-1}
-@media (max-width:900px){.tools{grid-template-columns:1fr 1fr;gap:20px 24px}.tools h2{grid-column:1/-1}}
+@media (max-width:1100px){.tools{grid-template-columns:minmax(0,1fr);gap:20px}}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-top:24px;padding-bottom:24px;font-size:14px;line-height:20px;color:var(--soft)}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 24px}
 @media (max-width:1100px){.split{gap:48px}.sheet{padding:24px 28px 20px}.fig{font-size:72px;line-height:72px}.claim{font-size:24px;line-height:32px}.marks u{width:5px}.marks span{gap:4px}}
-@media (max-width:900px){.split{grid-template-columns:minmax(0,1fr);gap:48px;padding-top:32px;padding-bottom:48px}.sheet,form{max-width:600px}}
-@media (max-width:520px){.wrap{padding-left:20px;padding-right:20px}header .wrap{height:64px}header .rule{width:calc(100% - 40px)}.logo{height:24px}.title{padding-top:36px}.split{padding-top:24px!important}h1{font-size:41px}.sub{margin-top:12px}.lead{font-size:17px;line-height:26px}.family{gap:20px 24px;margin-top:28px}.family{grid-template-columns:1fr 1fr}.family svg{height:3.9vw}.family span{font-size:13px;line-height:18px}form{margin-top:32px}.row{grid-template-columns:1fr}button{width:100%}.sheet{padding:20px 20px 16px}.mast h2{font-size:22px}.fig{font-size:64px;line-height:64px;margin-top:24px}.claim{font-size:22px;line-height:30px}.marks u{width:4px;height:32px}.marks span{gap:3px}}
+@media (max-width:1100px){.title{gap:48px}.dnav{display:none}}
+@media (max-width:900px){.title{grid-template-columns:minmax(0,1fr);gap:32px}.dash{max-width:600px}.split{grid-template-columns:minmax(0,1fr);gap:48px;padding-top:32px;padding-bottom:48px}.sheet,form{max-width:600px}}
+@media (max-width:520px){.wrap{padding-left:20px;padding-right:20px}header .wrap{height:64px}header .rule{width:calc(100% - 40px)}.logo{height:24px}.title{padding-top:36px}.split{padding-top:32px!important}h1{font-size:41px}.title{gap:28px}.dbody{padding:16px 16px 20px}.tiles div{padding-left:10px}.tiles span{font-size:12px;white-space:nowrap}.bars{height:92px}.dtop b{font-size:17px}footer .wrap{padding-bottom:88px}.sub{margin-top:12px}.lead{font-size:17px;line-height:26px}.family{gap:20px 24px;margin-top:28px}.family{grid-template-columns:1fr 1fr}.family svg{height:3.9vw}.family span{font-size:13px;line-height:18px}form{margin-top:32px}.row{grid-template-columns:1fr}button{width:100%}.sheet{padding:20px 20px 16px}.mast h2{font-size:22px}.fig{font-size:64px;line-height:64px;margin-top:24px}.claim{font-size:22px;line-height:30px}.marks u{width:4px;height:32px}.marks span{gap:3px}}
 /* Motion: plays once, and only when the visitor has not asked for less of it */
 .go h1,.go .sub,.go .lead,.go .about,.go .family,.go form{animation:rise .6s var(--ease) both;animation-delay:calc(var(--n)*70ms)}
+.go .dash{animation:rise .7s .25s var(--ease) both}.go .bars i{animation:grow .7s var(--ease) both;animation-delay:calc(.55s + var(--b)*45ms)}
+@keyframes grow{from{transform:scaleY(0)}}
 .go h1{--n:0}.go .sub{--n:3}.go .lead{--n:6}.go .about{--n:7}.go .family{--n:8}.go form{--n:9}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}}
 .iris{transform-box:fill-box;transform-origin:center}
@@ -116,8 +142,18 @@ button:active{transform:scale(.98)}
 </header>
 <main>
 <div class="wrap title">
-<h1>See your whole clinic clearly</h1>
-<p class="sub">Know what to do next</p>
+<div><h1>See your whole clinic clearly</h1>
+<p class="sub">Know what to do next</p></div>
+<div class="dash" role="img" aria-label="A sample clinic dashboard: sales by month against target, visits rebooked, leases covered, new patients, and what Iris sees">
+<div class="dnav" aria-hidden="true"><span class=on>Home</span><span>Financials</span><span>Operations</span><span>Marketing</span><span>Sales</span><span>Management</span><span>HR</span></div>
+<div class="dbody" aria-hidden="true">
+<div class="dtop"><b>How is the clinic doing?</b><span>Sample clinic</span></div>
+<div class="chart"><div class="ch"><span>Sales in December</span><span class="tg">Target $60,000</span></div>
+<p class="big">$64,000 <em>up 5% on November</em></p>
+<div class="bars"><i style="--h:59%;--b:0"></i><i style="--h:61%;--b:1"></i><i style="--h:67%;--b:2"></i><i style="--h:66%;--b:3"></i><i style="--h:74%;--b:4"></i><i style="--h:79%;--b:5"></i><i style="--h:71%;--b:6"></i><i style="--h:69%;--b:7"></i><i style="--h:76%;--b:8"></i><i style="--h:81%;--b:9"></i><i style="--h:87%;--b:10"></i><i style="--h:91%;--b:11" class=now></i><u></u></div><div class="labs"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div></div>
+<div class="tiles"><div><span>Rebooked</span><b>62%</b></div><div><span>Leases covered</span><b>2 of 4</b></div><div><span>New patients</span><b>34</b></div></div>
+<div class="sees"><b>What Iris sees</b><p>Skincare was added to fewer visits than your target. Worth about $1,600.</p></div>
+</div></div>
 </div>
 <div class="wrap split">
 <section>
@@ -149,14 +185,12 @@ button:active{transform:scale(.98)}
 <p class="key">The laser needs 30 visits. 24 are done and 4 are booked, so you need 2 more.</p>
 <div class="also"><b>38 missed visits not rebooked</b><span class="n" id="n1">about $19,000</span><p class="fine">Cancelled or didn't show last month, with nothing booked since</p></div>
 <div class="also"><b>Cash on hand</b><span class="n" id="n2">about 7 weeks</span><p class="fine">$84,000 in the bank, about $12,000 going out each week</p></div>
-<p class="fine">Made-up numbers. Yours come from your own systems.</p>
 </aside>
 </div>
 <div class="wrap"><section class="tools" aria-labelledby="tools">
 <h2 id="tools">Reads the tools you already use</h2>
 <div><h3>Connected today</h3><ul><li>Jane</li><li>QuickBooks Online</li></ul></div>
-<div><h3>Coming next</h3><ul><li>Phorest</li><li>Xero</li></ul></div>
-<p class="fine">These names belong to their owners. WithIris is independent and is not endorsed by or affiliated with them.</p>
+<div><h3>Coming soon</h3><ul><li>Phorest</li><li>Zenoti</li><li>Aesthetic Record</li><li>PatientNow</li><li>Xero</li></ul></div>
 </section></div>
 </main>
 <footer>
