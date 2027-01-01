@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WithIris: opening early 2027</title>
+<meta name="description" content="@@DESC@@">
+<link rel="canonical" href="@@URL@@">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/touch.png">
+<meta name="theme-color" content="#F9F6F5">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WithIris">
+<meta property="og:url" content="@@URL@@">
+<meta property="og:title" content="Let Iris take a look at your clinic">
+<meta property="og:description" content="@@DESC@@">
+<meta property="og:image" content="https://lookwithiris.com/img/share-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="WithIris: let Iris take a look at your clinic">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--page:#F9F6F5;--ink:#2A1A2E;--soft:#5F5563;--line:#DDD5DF;--violet:#5B3FA6;--green:#1B5E41;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:400 16px/24px Poppins,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,p{margin:0}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--violet);outline-offset:3px;border-radius:4px}
+.wrap{width:100%;max-width:1288px;margin:0 auto;padding:0 32px}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:80px}
+header .rule{height:1px;background:var(--ink);margin:0 auto;max-width:1224px;width:calc(100% - 64px)}
+.logo{height:28px;width:auto;display:block}
+.signin{font-size:15px;font-weight:500;text-decoration:none;padding:8px 0}
+.signin:hover{text-decoration:underline}
+main{flex:1;display:grid;align-items:center}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px;align-items:center;padding-top:56px;padding-bottom:64px}
+h1{font:400 68px/72px Lora,Georgia,serif;letter-spacing:-.03em;max-width:9.5em}
+.lead{font-size:18px;line-height:28px;margin-top:24px;max-width:33em}
+.about{color:var(--soft);margin-top:16px;max-width:36em}
+form{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);max-width:540px}
+form h2{font-size:18px;line-height:24px;font-weight:600}
+form .say{color:var(--soft);font-size:14px;line-height:20px;margin-top:4px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+label{font-size:14px;line-height:20px;font-weight:500}
+label span{font-weight:400;color:var(--soft)}
+input{display:block;width:100%;height:48px;margin-top:4px;font:400 16px/24px Poppins,system-ui,sans-serif;padding:0 12px;border:1px solid #958A99;border-radius:8px;background:#fff;color:var(--ink)}
+button{margin-top:16px;height:48px;padding:0 24px;font:500 16px/24px Poppins,system-ui,sans-serif;color:#fff;background:var(--violet);border:0;border-radius:8px;cursor:pointer;transition:background-color .16s var(--ease)}
+button:hover{background:#4A308D}
+#msg{font-size:14px;line-height:20px;margin-top:12px}
+#msg:empty{display:none}
+#msg.ok{color:var(--green);font-weight:500}
+#msg.bad{color:#8A2B2B}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:4px;padding:32px 40px 24px}
+.mast{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--ink)}
+.mast h2{font:500 24px/32px Lora,Georgia,serif}
+.mast p,.fine{font-size:14px;line-height:20px;color:var(--soft)}
+.fig{font-weight:500;font-size:88px;line-height:88px;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-top:32px}
+.claim{font:400 28px/36px Lora,Georgia,serif;letter-spacing:-.01em;margin-top:8px}
+.marks{display:grid;grid-template-columns:repeat(6,auto);justify-content:space-between;margin-top:24px}
+.marks span{display:flex;gap:5px}
+.marks u{width:6px;height:40px;background:var(--ink);opacity:.14;transition:opacity .2s var(--ease)}
+.marks u.on{opacity:1}
+.marks u.booked{opacity:1;background:transparent;border:1.5px solid var(--violet)}
+.key{margin-top:16px}
+.also{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:baseline;border-top:1px solid var(--line);padding:16px 0}
+.key + .also{margin-top:24px}
+.also b{font-weight:500}
+.also .n{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.also .fine{grid-column:1/-1}
+.sheet > .fine{border-top:1px solid var(--line);padding-top:16px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-top:24px;padding-bottom:24px;font-size:14px;line-height:20px;color:var(--soft)}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 24px}
+@media (max-width:1100px){.split{gap:48px}h1{font-size:56px;line-height:60px}.sheet{padding:24px 28px 20px}.fig{font-size:72px;line-height:72px}.claim{font-size:24px;line-height:32px}.marks u{width:5px}.marks span{gap:4px}}
+@media (max-width:900px){.split{grid-template-columns:minmax(0,1fr);gap:48px;padding-top:40px;padding-bottom:48px}.sheet,form{max-width:600px}}
+@media (max-width:520px){.wrap{padding-left:20px;padding-right:20px}header .wrap{height:64px}header .rule{width:calc(100% - 40px)}.logo{height:24px}h1{font-size:42px;line-height:46px}.lead{font-size:17px;line-height:26px;margin-top:20px}form{margin-top:32px}.row{grid-template-columns:1fr}button{width:100%}.sheet{padding:20px 20px 16px}.mast h2{font-size:22px}.fig{font-size:64px;line-height:64px;margin-top:24px}.claim{font-size:22px;line-height:30px}.marks u{width:4px;height:32px}.marks span{gap:3px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+@@LOGO@@
+<a class="signin" href="https://app.lookwithiris.com">Client sign in</a>
+</div>
+<div class="rule"></div>
+</header>
+<main>
+<div class="wrap split">
+<section>
+<h1>Let Iris take a look at your clinic</h1>
+<p class="lead">WithIris reads what your clinic already produces: your bookings, your books, your leases and contracts, your marketing and the other systems you rely on. Iris tells you what needs attention across sales, rebooking, team hours, equipment and profit, and what to do about it.</p>
+<p class="about">Built by medical aesthetics industry veterans who have run clinics and the finance behind them. Patient names and contact details never reach the dashboards.</p>
+<form id="list" novalidate>
+<h2>Opening early 2027</h2>
+<p class="say">Leave your email and we'll write once, when we open. We never share your details.</p>
+<div class="row">
+<label for="email">Email<input id="email" name="email" type="email" autocomplete="email" required aria-describedby="msg"></label>
+<label for="clinic">Clinic name <span>(optional)</span><input id="clinic" name="clinic" type="text" autocomplete="organization"></label>
+</div>
+<button type="submit">Tell me when you open</button>
+<p id="msg" role="status" aria-live="polite"></p>
+</form>
+</section>
+<aside class="sheet" aria-label="A sample Monday with Iris list">
+<div class="mast"><h2>Monday with Iris</h2><p>Sample clinic</p></div>
+<p class="fig" id="fig">$600</p>
+<p class="claim">left to cover this month's laser lease</p>
+<div class="marks" id="marks" aria-hidden="true"></div>
+<p class="key">The laser needs 30 visits. 24 are done and 4 are booked, so you need 2 more.</p>
+<div class="also"><b>38 missed visits not rebooked</b><span class="n">about $19,000</span><p class="fine">Cancelled or didn't show last month, with nothing booked since</p></div>
+<div class="also"><b>Cash on hand</b><span class="n">about 7 weeks</span><p class="fine">$84,000 in the bank, about $12,000 going out each week</p></div>
+<p class="fine">Made-up numbers. Yours come from your own systems.</p>
+</aside>
+</div>
+</main>
+<footer>
+<div class="wrap">
+<span>@@FOOT@@</span>
+<nav aria-label="Help"><a href="https://withiris.helpscoutdocs.com">@@HELP@@</a><a href="mailto:support@lookwithiris.com">support@lookwithiris.com</a></nav>
+</div>
+</footer>
+<script>
+(function(){
+var $ = function(i){return document.getElementById(i)};
+// One mark per visit, in fives. As the 24 done visits fill in, the amount left falls by $100 each.
+var html = '';
+for(var g=0;g<6;g++) html += '<span>' + '<u></u>'.repeat(5) + '</span>';
+$('marks').innerHTML = html;
+var marks = $('marks').querySelectorAll('u'), fig = $('fig');
+function paint(n){
+  marks.forEach(function(u,i){u.className = i<n ? 'on' : (n===24 && i<28 ? 'booked' : '')});
+  fig.textContent = '$' + (3000 - n*100).toLocaleString('en-US');
+}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) paint(24);
+else{
+  paint(0);
+  var io = new IntersectionObserver(function(e){
+    if(!e[0].isIntersecting) return;
+    io.disconnect();
+    var n = 0, t = setInterval(function(){paint(++n); if(n===24) clearInterval(t)}, 60);
+  }, {threshold:.5});
+  io.observe($('marks'));
+}
+var FORM = '@@FORM@@', f = $('list'), msg = $('msg');
+f.addEventListener('submit', function(e){
+  e.preventDefault();
+  var email = $('email').value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.className='bad';msg.textContent='Please enter a valid email address';$('email').focus();return}
+  var body = new URLSearchParams();
+  body.append('entry.1882679052', email);
+  body.append('entry.64721861', $('clinic').value.trim());
+  body.append('entry.1743636006', '@@COUNTRY@@');
+  msg.className='';msg.textContent='Adding you';
+  fetch(FORM + '/formResponse', {method:'POST', mode:'no-cors', body:body}).then(function(){
+    f.reset();msg.className='ok';msg.textContent="You're on the list. We'll email you when we open.";
+  }).catch(function(){
+    msg.className='bad';
+    msg.innerHTML = 'That did not go through. <a href="' + FORM + '/viewform" target="_blank" rel="noopener">Open the sign-up form</a> instead.';
+  });
+});
+})();
+</script>
+</body>
+</html>
