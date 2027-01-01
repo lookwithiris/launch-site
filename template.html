@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=Montserrat:wght@300&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=Montserrat:wght@300&family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 :root{--page:#F9F6F5;--ink:#2A1A2E;--soft:#5F5563;--line:#DDD5DF;--violet:#5B3FA6;--green:#1B5E41;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box}
@@ -46,6 +46,7 @@ main{flex:1}
 .dbody{flex:1;min-width:0;padding:20px 24px 24px}
 .dtop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;color:var(--soft)}
 .dtop b{font-weight:600;font-size:18px;line-height:24px;color:var(--ink)}
+.dash .smp,.mast .smp{font-size:12px;line-height:16px;font-style:italic;white-space:nowrap}
 .chart{margin-top:16px}
 .ch{display:flex;justify-content:space-between;color:var(--soft)}
 .tg::before{content:"";display:inline-block;width:16px;border-top:2px dashed var(--ink);vertical-align:middle;margin-right:6px}
@@ -153,7 +154,7 @@ button:active{transform:scale(.98)}
 <div class="dash" role="img" aria-label="A sample clinic dashboard: sales by month against target, visits rebooked, leases covered, new patients, and what Iris sees">
 <div class="dnav" aria-hidden="true"><span class=on>Home</span><span>Financials</span><span>Operations</span><span>Marketing</span><span>Sales</span><span>Management</span><span>HR</span></div>
 <div class="dbody" aria-hidden="true">
-<div class="dtop"><b>How is the clinic doing?</b><span>Sample clinic</span></div>
+<div class="dtop"><b>How is the clinic doing?</b><span class="smp">Sample clinic</span></div>
 <div class="chart"><div class="ch"><span>Sales in December</span><span class="tg">Target $60,000</span></div>
 <p class="big">$64,000 <em>up 5% on November</em></p>
 <div class="bars"><i style="--h:59%;--b:0"></i><i style="--h:61%;--b:1"></i><i style="--h:67%;--b:2"></i><i style="--h:66%;--b:3"></i><i style="--h:74%;--b:4"></i><i style="--h:79%;--b:5"></i><i style="--h:71%;--b:6"></i><i style="--h:69%;--b:7"></i><i style="--h:76%;--b:8"></i><i style="--h:81%;--b:9"></i><i style="--h:87%;--b:10"></i><i style="--h:91%;--b:11" class=now></i><u></u></div><div class="labs"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div></div>
@@ -179,7 +180,7 @@ button:active{transform:scale(.98)}
 </form>
 </section>
 <aside class="sheet" aria-label="A sample Monday with Iris list">
-<div class="mast"><h2>Monday with Iris</h2><p>Sample clinic</p></div>
+<div class="mast"><h2>Monday with Iris</h2><p class="smp">Sample clinic</p></div>
 <p class="fig" id="fig">$600</p>
 <p class="claim">left to cover this month's laser lease</p>
 <div class="marks" id="marks" aria-hidden="true"></div>
