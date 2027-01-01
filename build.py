@@ -21,6 +21,8 @@ for path, v in PAGES.items():
     assert '@@' not in s
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, 'w').write(s)
+os.makedirs('public/privacy', exist_ok=True)
+open('public/privacy/index.html', 'w').write(open('privacy.html').read().replace('@@LOGO@@', LOGO))   # one notice for both countries
 us = open('public/index.html').read()
 assert 'Canad' not in us and 'Toronto' not in us and 'centre' not in us and 'PHIPA' not in us
 print('built', len(us))
