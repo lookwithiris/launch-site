@@ -15,14 +15,14 @@
 <meta property="og:url" content="@@URL@@">
 <meta property="og:title" content="See your whole clinic clearly. Know what to do next.">
 <meta property="og:description" content="@@DESC@@">
-<meta property="og:image" content="https://lookwithiris.com/img/share-3.png">
+<meta property="og:image" content="https://lookwithiris.com/img/share-4.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="WithIris: see your whole clinic clearly, know what to do next">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,600&family=Montserrat:wght@300&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=Montserrat:wght@300&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--page:#F9F6F5;--ink:#2A1A2E;--soft:#5F5563;--line:#DDD5DF;--violet:#5B3FA6;--green:#1B5E41;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box}
@@ -38,15 +38,9 @@ header .rule{height:1px;background:var(--ink);margin:0 auto;max-width:1224px;wid
 .signin:hover{text-decoration:underline}
 main{flex:1}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px;align-items:start;padding-top:48px;padding-bottom:64px}
-/* The title borrows the logo's own pairing: a light sans line, then a heavy italic serif one */
 .title{padding-top:64px}
-h1{--s:clamp(40px,6.7vw,84px);font-weight:400}
-h1 .a,h1 .b{display:block}
-h1 .a{font:300 var(--s)/1.08 Montserrat,Poppins,sans-serif;letter-spacing:-.045em}
-h1 .b{font:italic 600 calc(var(--s)*1.2)/1.12 Lora,Georgia,serif;letter-spacing:-.03em}
-.mark{position:relative;display:inline-block;z-index:0}
-.mark svg{position:absolute;z-index:-1;left:-4%;bottom:-.02em;width:108%;height:.26em;overflow:visible}
-.mark path{fill:#E3B4D6}
+h1{font:300 clamp(40px,6.7vw,84px)/1.08 Montserrat,Poppins,sans-serif;letter-spacing:-.045em}
+.sub{font-size:clamp(22px,2.5vw,32px);line-height:1.3;font-weight:500;color:var(--violet);margin-top:16px}
 .lead{font-size:20px;line-height:31px;max-width:30em}
 .about{color:var(--soft);margin-top:16px;max-width:36em}
 .family{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:auto auto;justify-content:start;gap:20px 40px}
@@ -83,15 +77,21 @@ button:hover{background:#4A308D}
 .also .n{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
 .also .fine{grid-column:1/-1}
 .sheet > .fine{border-top:1px solid var(--line);padding-top:16px}
+/* Names stay in plain type until each company has approved use of its logo */
+.tools{border-top:1px solid var(--line);padding-top:32px;padding-bottom:40px;display:grid;grid-template-columns:auto 1fr 1fr;gap:24px 64px;align-items:start}
+.tools h2{font:500 24px/32px Lora,Georgia,serif}
+.tools h3{margin:0;font-size:14px;line-height:20px;font-weight:400;color:var(--soft)}
+.tools ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 32px;font-size:20px;line-height:28px;font-weight:500}
+.tools .fine{grid-column:1/-1}
+@media (max-width:900px){.tools{grid-template-columns:1fr 1fr;gap:20px 24px}.tools h2{grid-column:1/-1}}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-top:24px;padding-bottom:24px;font-size:14px;line-height:20px;color:var(--soft)}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 24px}
 @media (max-width:1100px){.split{gap:48px}.sheet{padding:24px 28px 20px}.fig{font-size:72px;line-height:72px}.claim{font-size:24px;line-height:32px}.marks u{width:5px}.marks span{gap:4px}}
 @media (max-width:900px){.split{grid-template-columns:minmax(0,1fr);gap:48px;padding-top:32px;padding-bottom:48px}.sheet,form{max-width:600px}}
-@media (max-width:520px){.wrap{padding-left:20px;padding-right:20px}header .wrap{height:64px}header .rule{width:calc(100% - 40px)}.logo{height:24px}.title{padding-top:36px}.split{padding-top:24px!important}h1 .a{font-size:41px}h1 .b{font-size:46px;margin-top:4px}.lead{font-size:17px;line-height:26px}.family{gap:20px 24px;margin-top:28px}.family{grid-template-columns:1fr 1fr}.family svg{height:3.9vw}.family span{font-size:13px;line-height:18px}form{margin-top:32px}.row{grid-template-columns:1fr}button{width:100%}.sheet{padding:20px 20px 16px}.mast h2{font-size:22px}.fig{font-size:64px;line-height:64px;margin-top:24px}.claim{font-size:22px;line-height:30px}.marks u{width:4px;height:32px}.marks span{gap:3px}}
+@media (max-width:520px){.wrap{padding-left:20px;padding-right:20px}header .wrap{height:64px}header .rule{width:calc(100% - 40px)}.logo{height:24px}.title{padding-top:36px}.split{padding-top:24px!important}h1{font-size:41px}.sub{margin-top:12px}.lead{font-size:17px;line-height:26px}.family{gap:20px 24px;margin-top:28px}.family{grid-template-columns:1fr 1fr}.family svg{height:3.9vw}.family span{font-size:13px;line-height:18px}form{margin-top:32px}.row{grid-template-columns:1fr}button{width:100%}.sheet{padding:20px 20px 16px}.mast h2{font-size:22px}.fig{font-size:64px;line-height:64px;margin-top:24px}.claim{font-size:22px;line-height:30px}.marks u{width:4px;height:32px}.marks span{gap:3px}}
 /* Motion: plays once, and only when the visitor has not asked for less of it */
-.go h1 .a,.go h1 .b,.go .lead,.go .about,.go .family,.go form{animation:rise .6s var(--ease) both;animation-delay:calc(var(--n)*70ms)}
-.go h1 .a{--n:0}.go h1 .b{--n:3}.go .lead{--n:6}.go .about{--n:7}.go .family{--n:8}.go form{--n:9}
-.go .mark svg{animation:write .7s .75s var(--ease) both}
+.go h1,.go .sub,.go .lead,.go .about,.go .family,.go form{animation:rise .6s var(--ease) both;animation-delay:calc(var(--n)*70ms)}
+.go h1{--n:0}.go .sub{--n:3}.go .lead{--n:6}.go .about{--n:7}.go .family{--n:8}.go form{--n:9}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}}
 .iris{transform-box:fill-box;transform-origin:center}
 .go .iris{animation:open 1.1s .25s var(--ease) both}
@@ -115,7 +115,8 @@ button:active{transform:scale(.98)}
 </header>
 <main>
 <div class="wrap title">
-<h1><span class="a">See your whole clinic clearly.</span> <span class="b">Know what to do <span class="mark">next<svg viewBox="0 0 200 26" preserveAspectRatio="none" aria-hidden="true"><path d="M3 17C38 9 84 6 126 7c26 .6 50 2 70 5 2 .4 2 3.400 0 3.600-32 .2-66 .6-98 3.400-32 2.600-62 5-92 6.400-5 .2-8-6.600-3-8.400Z"/></svg></span></span></h1>
+<h1>See your whole clinic clearly</h1>
+<p class="sub">Know what to do next</p>
 </div>
 <div class="wrap split">
 <section>
@@ -144,6 +145,12 @@ button:active{transform:scale(.98)}
 <p class="fine">Made-up numbers. Yours come from your own systems.</p>
 </aside>
 </div>
+<div class="wrap"><section class="tools" aria-labelledby="tools">
+<h2 id="tools">Reads the tools you already use</h2>
+<div><h3>Connected today</h3><ul><li>Jane</li><li>QuickBooks Online</li></ul></div>
+<div><h3>Coming next</h3><ul><li>Phorest</li><li>Xero</li></ul></div>
+<p class="fine">These names belong to their owners. WithIris is independent and is not endorsed by or affiliated with them.</p>
+</section></div>
 </main>
 <footer>
 <div class="wrap">
